@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TipCalc | Gorjeta e divisão da conta</title>
+  <meta name="description" content="Calcule a gorjeta e divida a conta do restaurante entre as pessoas em segundos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Karla:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="cartao">
+    <header class="topo">
+      <h1 class="marca">Tip<b>Calc</b></h1>
+      <p>Gorjeta e divisão da conta em segundos.</p>
+    </header>
+
+    <section class="entrada">
+      <label class="campo">Valor da conta
+        <span class="moeda"><span>R$</span><input id="conta" inputmode="decimal" placeholder="0,00" autocomplete="off"></span>
+      </label>
+
+      <div class="campo">
+        <span class="rot">Gorjeta</span>
+        <div class="pcts" id="pcts" role="radiogroup" aria-label="Porcentagem da gorjeta"></div>
+        <label class="outro" id="outro-box" hidden>Outra porcentagem<span class="moeda pequena"><input id="outro" type="number" min="0" max="100" step="0.5" placeholder="0"><span>%</span></span></label>
+      </div>
+
+      <div class="campo">
+        <span class="rot">Pessoas</span>
+        <div class="contador">
+          <button class="circ" id="menos" aria-label="Menos uma pessoa">−</button>
+          <output id="pessoas" aria-live="polite">2</output>
+          <button class="circ" id="mais" aria-label="Mais uma pessoa">+</button>
+        </div>
+      </div>
+
+      <div class="opcoes">
+        <label class="check"><input type="checkbox" id="arredondar"> Arredondar para cima o valor por pessoa</label>
+        <label class="check"><input type="checkbox" id="ja-inclui"> A conta já inclui os 10% de serviço</label>
+      </div>
+    </section>
+
+    <section class="resultado" aria-live="polite">
+      <div class="linha"><span>Gorjeta <small id="r-pct"></small></span><b id="r-gorjeta">R$ 0,00</b></div>
+      <div class="linha"><span>Total com gorjeta</span><b id="r-total">R$ 0,00</b></div>
+      <div class="por-pessoa"><span>Cada pessoa paga</span><b id="r-pessoa">R$ 0,00</b><small id="r-detalhe"></small></div>
+      <div class="acoes"><button class="btn claro" id="limpar">Limpar</button><button class="btn" id="copiar">Copiar resumo</button></div>
+    </section>
+  </main>
+
+  <p class="dica">Dica: no Brasil, os 10% de serviço costumam vir na conta e são opcionais.</p>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
